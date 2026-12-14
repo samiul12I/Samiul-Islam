@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samiul Islam Jamil | Gaming YouTuber & Developer</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#07090E',
+                        card: '#0F131E',
+                        cyanGlow: '#06B6D4',
+                        purpleGlow: '#8B5CF6',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #07090E;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+        .bg-grid-pattern {
+            background-image: radial-gradient(rgba(6, 182, 212, 0.12) 1px, transparent 1px),
+                              radial-gradient(rgba(139, 92, 246, 0.1) 1px, transparent 1px);
+            background-size: 36px 36px;
+            background-position: 0 0, 18px 18px;
+        }
+        .glass-card {
+            background: rgba(15, 19, 30, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card:hover {
+            border-color: rgba(6, 182, 212, 0.35);
+            box-shadow: 0 10px 30px -10px rgba(6, 182, 212, 0.15);
+            transform: translateY(-2px);
+        }
+        .edit-highlight {
+            outline: 1.5px dashed #06B6D4;
+            outline-offset: 4px;
+            border-radius: 6px;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #07090E;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E293B;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #06B6D4;
+        }
+    </style>
+</head>
+<body class="bg-grid-pattern min-h-screen flex flex-col selection:bg-cyan-500/30 selection:text-cyan-200">
+
+    <!-- Ambient Glow Orbs -->
+    <div class="fixed top-[-10%] left-[-10%] w-[45vw] h-[45vw] rounded-full bg-cyan-500/10 blur-[120px] pointer-events-none z-0"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-[45vw] h-[45vw] rounded-full bg-purple-600/10 blur-[120px] pointer-events-none z-0"></div>
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 border-b border-white/10 bg-[#07090E]/85 backdrop-blur-xl">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+            <!-- Left: Main Portal Link + Mode Badge -->
+            <div class="flex items-center gap-2.5">
+                <a id="portalBackBtn" href="https://samiulislamjamil-e4de.zai-ai.site" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-cyan-500/15 border border-white/10 hover:border-cyan-400/40 text-xs sm:text-sm font-medium text-slate-200 transition-all">
+                    <i data-lucide="arrow-left" class="w-4 h-4 text-cyan-400"></i>
+                    <span class="hidden sm:inline">Main Portfolio</span>
+                    <span class="sm:hidden">Portal</span>
+                </a>
+                <span id="modeIndicatorBadge"
+                      class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-800/90 border border-white/10 text-[11px] font-mono text-slate-300">
+                    <i data-lucide="eye" class="w-3.5 h-3.5 text-cyan-400"></i>
+                    <span>Public View</span>
+                </span>
+            </div>
+
+            <!-- Right: Share & Admin PIN Toggle -->
+            <div class="flex items-center gap-2">
+                <button onclick="copyProfileLink()" title="Copy Profile Link"
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs sm:text-sm font-medium text-slate-300 transition-all">
+                    <i data-lucide="share-2" class="w-4 h-4 text-purple-400"></i>
+                    <span class="hidden sm:inline">Share</span>
+                </button>
+
+                <button id="adminToggleBtn" onclick="handleAdminToggleClick()"
+                        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 hover:from-cyan-400 hover:to-purple-500 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-cyan-500/20 transition-all">
+                    <i id="adminToggleIcon" data-lucide="lock" class="w-4 h-4"></i>
+                    <span id="adminToggleText">Creator Mode</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Creator / Admin Control Strip (Only visible when PIN is unlocked) -->
+        <div id="adminToolbar" class="hidden border-t border-cyan-500/30 bg-cyan-950/45 backdrop-blur-md">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div class="flex items-center gap-2 text-cyan-300">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                    <span class="font-semibold">Admin / Creator Mode Unlocked:</span>
+                    <span class="text-slate-300 hidden md:inline">Upload photo, edit text inline, update links, and export a locked Public HTML snapshot.</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <button onclick="openLinksEditorModal()"
+                            class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-100 font-medium transition inline-flex items-center gap-1">
+                        <i data-lucide="link-2" class="w-3.5 h-3.5 text-cyan-300"></i>
+                        <span>Edit Links & Phone</span>
+                    </button>
+                    <button onclick="openChangePinModal()"
+                            class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-100 font-medium transition inline-flex items-center gap-1">
+                        <i data-lucide="key-round" class="w-3.5 h-3.5 text-amber-300"></i>
+                        <span>Change PIN</span>
+                    </button>
+                    <button onclick="exportReadOnlyPublicHTML()"
+                            class="px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 font-semibold transition inline-flex items-center gap-1">
+                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                        <span>Export Read-Only Public HTML</span>
+                    </button>
+                    <button onclick="exportConfigJSON()"
+                            class="px-2.5 py-1.5 rounded-lg bg-purple-500/20 hover:bg-purple-500/30 text-purple-200 border border-purple-500/30 font-medium transition">
+                        Save & Copy Config
+                    </button>
+                    <button onclick="openResetModal()"
+                            class="px-2.5 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/30 font-medium transition">
+                        Reset
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6">
+
+        <!-- ROW 1: Hero Bento Grid -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+            <!-- Main Profile Card (8 Cols) -->
+            <div class="lg:col-span-8 glass-card rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center sm:items-start gap-6 sm:gap-8 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-44 h-44 bg-gradient-to-bl from-cyan-500/15 to-transparent rounded-bl-full pointer-events-none"></div>
+
+                <!-- Profile Avatar (Upload only enabled in unlocked Creator Mode) -->
+                <div class="relative group shrink-0">
+                    <div class="w-32 h-32 sm:w-36 sm:h-36 rounded-3xl p-1 bg-gradient-to-tr from-cyan-400 via-purple-500 to-indigo-500 shadow-xl shadow-cyan-500/15">
+                        <img id="profileAvatarImg" alt="Samiul Islam Jamil"
+                             class="w-full h-full object-cover rounded-[20px] bg-slate-900">
+                    </div>
+
+                    <!-- Admin-only upload overlay & button -->
+                    <label id="avatarUploadLabel" for="avatarUploadInput"
+                           class="hidden absolute inset-0 rounded-3xl bg-black/70 opacity-0 group-hover:opacity-100 flex-col items-center justify-center cursor-pointer transition-opacity duration-200 border-2 border-dashed border-cyan-400">
+                        <i data-lucide="camera" class="w-6 h-6 text-cyan-400 mb-1"></i>
+                        <span class="text-[11px] font-semibold text-white tracking-wide">Upload Photo</span>
+                    </label>
+                    <button id="avatarUploadBadgeBtn" type="button" onclick="triggerAvatarUpload()" title="Upload Profile Photo (Admin)"
+                            class="hidden absolute -bottom-2 -right-2 w-9 h-9 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 items-center justify-center shadow-lg cursor-pointer transition-transform active:scale-95">
+                        <i data-lucide="camera" class="w-4 h-4 stroke-[2.5]"></i>
+                    </button>
+                    <input type="file" id="avatarUploadInput" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)">
+                </div>
+
+                <!-- Profile Details -->
+                <div class="flex-1 text-center sm:text-left space-y-3">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-xs font-medium">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span id="statusBadgeText" data-editable="statusBadge">Gaming YouTuber & Developer • Open to Collabs</span>
+                    </div>
+
+                    <div>
+                        <h1 id="profileName" data-editable="name"
+                            class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
+                            Samiul Islam Jamil
+                        </h1>
+                        <p id="profileTagline" data-editable="tagline"
+                           class="text-sm sm:text-base font-medium bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent mt-1">
+                            Gaming Content Creator • YouTuber • Web & App Developer
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-3 text-xs text-slate-400">
+                        <span class="inline-flex items-center gap-1.5">
+                            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-cyan-400"></i>
+                            <span id="profileLocation" data-editable="location">Debidwar, Bangladesh</span>
+                        </span>
+                        <span>•</span>
+                        <span class="inline-flex items-center gap-1.5">
+                            <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-purple-400"></i>
+                            <span id="profileEducation" data-editable="education">HSC Science Student (Batch 2027)</span>
+                        </span>
+                    </div>
+
+                    <p id="profileBio" data-editable="bio"
+                       class="text-sm text-slate-300 leading-relaxed">
+                        Gaming YouTuber, content creator, and web/app developer based in Debidwar, Bangladesh, alongside HSC 2027 science studies. Creating gaming videos & edits with CapCut, ElevenLabs, and YouTube (@samiulislamjamil), while building modern web & app projects with Next.js, Firebase, and GitHub.
+                    </p>
+
+                    <!-- Social & Direct Contact Links Row -->
+                    <div id="socialLinksContainer" class="pt-2 flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
+                        <!-- Rendered dynamically from profileData -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live Creator & Dev Snapshot Card (4 Cols) -->
+            <div class="lg:col-span-4 glass-card rounded-3xl p-6 flex flex-col justify-between space-y-5">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+                            <i data-lucide="activity" class="w-4 h-4"></i>
+                        </div>
+                        <h2 class="font-bold text-base text-white">Live Overview</h2>
+                    </div>
+                    <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-white/5 text-slate-400 border border-white/10">PUBLIC HUB</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/10">
+                        <span class="text-[11px] text-slate-400 block">YouTube Channel</span>
+                        <span id="statYtHandle" data-editable="statYtHandle" class="text-sm font-bold text-cyan-400 mt-0.5 block truncate">@samiulislamjamil</span>
+                        <span id="statYtSubtext" data-editable="statYtSubtext" class="text-[11px] text-slate-400 mt-1 block">Gaming & Shorts</span>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/10">
+                        <span class="text-[11px] text-slate-400 block">Academic Track</span>
+                        <span id="statAcademic" data-editable="statAcademic" class="text-sm font-bold text-purple-400 mt-0.5 block">HSC 2027</span>
+                        <span id="statAcademicSub" data-editable="statAcademicSub" class="text-[11px] text-slate-400 mt-1 block">Science • Debidwar</span>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/10">
+                        <span class="text-[11px] text-slate-400 block">Web & App Stack</span>
+                        <span id="statCoreStack" data-editable="statCoreStack" class="text-sm font-bold text-white mt-0.5 block">Next.js + Firebase</span>
+                        <span id="statStackSub" data-editable="statStackSub" class="text-[11px] text-emerald-400 mt-1 block">GitHub Workflows</span>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/10">
+                        <span class="text-[11px] text-slate-400 block">Production Suite</span>
+                        <span id="statStudio" data-editable="statStudio" class="text-sm font-bold text-white mt-0.5 block">CapCut + 11Labs</span>
+                        <span id="statStudioSub" data-editable="statStudioSub" class="text-[11px] text-cyan-400 mt-1 block">Edits & AI Voice</span>
+                    </div>
+                </div>
+
+                <div class="pt-1 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+                    <span>Last Updated</span>
+                    <span id="lastUpdatedTimestamp" class="font-mono text-slate-300">Public Release</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ROW 2: Bento Domain Highlights (4 Cards) -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="glass-card rounded-2xl p-5 space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <span class="p-2 rounded-xl bg-rose-500/15 text-rose-400">
+                        <i data-lucide="play-circle" class="w-5 h-5"></i>
+                    </span>
+                    <span class="text-[11px] font-mono text-rose-300 bg-rose-500/10 px-2 py-0.5 rounded-md">YOUTUBE</span>
+                </div>
+                <h3 class="font-bold text-white text-base">Gaming & YouTube</h3>
+                <p id="bentoYtDesc" data-editable="bentoYtDesc" class="text-xs text-slate-400 leading-relaxed">
+                    @samiulislamjamil — Gameplay highlights, guides, shorts, and gaming content created with passion.
+                </p>
+            </div>
+
+            <div class="glass-card rounded-2xl p-5 space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <span class="p-2 rounded-xl bg-cyan-500/15 text-cyan-400">
+                        <i data-lucide="code-2" class="w-5 h-5"></i>
+                    </span>
+                    <span class="text-[11px] font-mono text-cyan-300 bg-cyan-500/10 px-2 py-0.5 rounded-md">DEV STACK</span>
+                </div>
+                <h3 class="font-bold text-white text-base">Web & App Dev</h3>
+                <p id="bentoTechDesc" data-editable="bentoTechDesc" class="text-xs text-slate-400 leading-relaxed">
+                    Building responsive web & app experiences using Next.js, Firebase, modern JavaScript, and GitHub.
+                </p>
+            </div>
+
+            <div class="glass-card rounded-2xl p-5 space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <span class="p-2 rounded-xl bg-purple-500/15 text-purple-400">
+                        <i data-lucide="sparkles" class="w-5 h-5"></i>
+                    </span>
+                    <span class="text-[11px] font-mono text-purple-300 bg-purple-500/10 px-2 py-0.5 rounded-md">MEDIA</span>
+                </div>
+                <h3 class="font-bold text-white text-base">Editing & AI Voice</h3>
+                <p id="bentoCreativeDesc" data-editable="bentoCreativeDesc" class="text-xs text-slate-400 leading-relaxed">
+                    Video editing in CapCut, voice synthesis with ElevenLabs, and digital creator workflows.
+                </p>
+            </div>
+
+            <div class="glass-card rounded-2xl p-5 space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <span class="p-2 rounded-xl bg-amber-500/15 text-amber-400">
+                        <i data-lucide="book-open" class="w-5 h-5"></i>
+                    </span>
+                    <span class="text-[11px] font-mono text-amber-300 bg-amber-500/10 px-2 py-0.5 rounded-md">HSC 2027</span>
+                </div>
+                <h3 class="font-bold text-white text-base">Science & Roots</h3>
+                <p id="bentoEduDesc" data-editable="bentoEduDesc" class="text-xs text-slate-400 leading-relaxed">
+                    HSC 2027 Science student from Debidwar, Bangladesh — balancing studies, code, and content.
+                </p>
+            </div>
+        </section>
+
+        <!-- ROW 3: Achievements & Skills Bento Split -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+            <!-- Achievements & Milestones (7 Cols) -->
+            <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-7 space-y-5">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
+                            <i data-lucide="trophy" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-lg font-bold text-white">Achievements & Milestones</h2>
+                            <p class="text-xs text-slate-400">Projects shipped, channels built & personal progress</p>
+                        </div>
+                    </div>
+                    <button onclick="openAddAchievementModal()"
+                            class="admin-only-btn hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/30 text-xs font-semibold transition">
+                        <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                        <span>Add Item</span>
+                    </button>
+                </div>
+
+                <ul id="achievementsList" class="space-y-3">
+                    <!-- Populated dynamically -->
+                </ul>
+            </div>
+
+            <!-- Skills & Contact Card (5 Cols) -->
+            <div class="lg:col-span-5 glass-card rounded-3xl p-6 sm:p-7 space-y-5 flex flex-col justify-between">
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400">
+                            <i data-lucide="cpu" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-lg font-bold text-white">Core Stack & Tools</h2>
+                            <p class="text-xs text-slate-400">Technologies & creator platforms</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-cyan-400">Web & App Development</span>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-xs text-slate-200">Next.js</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-xs text-slate-200">Firebase</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-xs text-slate-200">JavaScript</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-xs text-slate-200">GitHub</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-purple-400">Content & Creator Tools</span>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-xs text-slate-200">YouTube</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-xs text-slate-200">CapCut</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-xs text-slate-200">ElevenLabs</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-xs text-slate-200">Gaming Content</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Direct Contact Box -->
+                <div class="p-4 rounded-2xl bg-gradient-to-r from-cyan-500/10 to-purple-500/10 border border-white/10 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-mono text-cyan-300 uppercase">Direct Contact & Reach</span>
+                        <button onclick="openLinksEditorModal()"
+                                class="admin-only-btn hidden text-[11px] text-cyan-300 underline hover:text-cyan-200">
+                            Set Phone
+                        </button>
+                    </div>
+                    <p id="phoneDisplayLabel" class="text-xs text-slate-300 font-mono">
+                        Phone: Not set yet (add in Creator Mode)
+                    </p>
+                    <div id="phoneActionButtons" class="flex flex-wrap items-center gap-2 pt-1">
+                        <!-- Populated dynamically when phone number is set -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ROW 4: Featured Projects & Content Showcase -->
+        <section class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+                        <i data-lucide="layers" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-bold text-white">Featured Projects & Channels</h2>
+                        <p class="text-xs text-slate-400">Main portfolio, YouTube channel, and builds</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <div class="inline-flex p-1 rounded-xl bg-white/5 border border-white/10">
+                        <button onclick="filterProjects('all')" data-tab="all"
+                                class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500 text-slate-950 transition">
+                            All
+                        </button>
+                        <button onclick="filterProjects('dev')" data-tab="dev"
+                                class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition">
+                            Dev
+                        </button>
+                        <button onclick="filterProjects('gaming')" data-tab="gaming"
+                                class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition">
+                            YouTube & Content
+                        </button>
+                    </div>
+
+                    <button onclick="openAddProjectModal()"
+                            class="admin-only-btn hidden items-center gap-1.5 px-3 py-2 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 text-purple-300 border border-purple-500/30 text-xs font-semibold transition">
+                        <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                        <span>Add Card</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Populated dynamically -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 border-t border-white/10 bg-[#07090E]/90 mt-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="text-xs text-slate-400 text-center sm:text-left">
+                © <span id="currentYear">2026</span> <span class="text-slate-200 font-semibold">Samiul Islam Jamil</span> • Debidwar, Bangladesh
+            </div>
+            <button onclick="copyProfileLink()"
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 hover:bg-cyan-500/15 border border-white/10 hover:border-cyan-400/40 text-xs font-semibold text-slate-200 transition">
+                <i data-lucide="link" class="w-3.5 h-3.5 text-cyan-400"></i>
+                <span>Copy Profile Link</span>
+            </button>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toastNotification"
+         class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-slate-900/95 border border-cyan-500/40 text-white text-xs font-medium shadow-2xl">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400"></i>
+        <span id="toastMessage">Saved successfully!</span>
+    </div>
+
+    <!-- Custom Modal Container (No alert() or confirm()) -->
+    <div id="customModalBackdrop" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-card w-full max-w-md rounded-3xl p-6 space-y-4 border border-white/15 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between">
+                <h3 id="modalTitle" class="text-lg font-bold text-white">Modal Title</h3>
+                <button onclick="closeModal()" class="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div id="modalBody" class="space-y-3 text-sm text-slate-300"></div>
+            <div id="modalFooter" class="flex items-center justify-end gap-2 pt-2"></div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * DEFAULT_PROFILE:
+         * Pre-populated with Samiul Islam Jamil's details while keeping sensitive/personal
+         * contact fields (like phone number) clean and ready to fill in Creator Mode.
+         * Set FORCE_READ_ONLY_PUBLIC = true inside an exported public snapshot to lock editing.
+         */
+        const FORCE_READ_ONLY_PUBLIC = false;
+
+        const DEFAULT_PROFILE = {
+            adminPin: "0404",
+            portalUrl: "https://samiulislamjamil-e4de.zai-ai.site",
+            youtubeUrl: "https://youtube.com/@samiulislamjamil",
+            instagramUrl: "https://instagram.com/samiul_niloy07",
+            facebookUrl: "https://facebook.com",
+            phoneNumber: "",
+            avatarDataUrl: "",
+            statusBadge: "Gaming YouTuber & Developer • Open to Collabs",
+            name: "Samiul Islam Jamil",
+            tagline: "Gaming Content Creator • YouTuber • Web & App Developer",
+            location: "Debidwar, Bangladesh",
+            education: "HSC Science Student (Batch 2027)",
+            bio: "Gaming YouTuber, content creator, and web/app developer based in Debidwar, Bangladesh, alongside HSC 2027 science studies. Creating gaming videos & edits with CapCut, ElevenLabs, and YouTube (@samiulislamjamil), while building modern web & app projects with Next.js, Firebase, and GitHub.",
+            statYtHandle: "@samiulislamjamil",
+            statYtSubtext: "Gaming & Shorts",
+            statAcademic: "HSC 2027",
+            statAcademicSub: "Science • Debidwar",
+            statCoreStack: "Next.js + Firebase",
+            statStackSub: "GitHub Workflows",
+            statStudio: "CapCut + 11Labs",
+            statStudioSub: "Edits & AI Voice",
+            bentoYtDesc: "@samiulislamjamil — Gameplay highlights, guides, shorts, and gaming content created with passion.",
+            bentoTechDesc: "Building responsive web & app experiences using Next.js, Firebase, modern JavaScript, and GitHub.",
+            bentoCreativeDesc: "Video editing in CapCut, voice synthesis with ElevenLabs, and digital creator workflows.",
+            bentoEduDesc: "HSC 2027 Science student from Debidwar, Bangladesh — balancing studies, code, and content.",
+            lastUpdated: "Public Release",
+            achievements: [
+                {
+                    id: "ach-1",
+                    title: "Gaming Content Creation on YouTube (@samiulislamjamil)",
+                    detail: "Producing gaming videos, shorts, and edited highlights using CapCut and ElevenLabs.",
+                    tag: "YouTube"
+                },
+                {
+                    id: "ach-2",
+                    title: "Web & App Development with Next.js & Firebase",
+                    detail: "Developing modern web applications, interactive interfaces, and GitHub-hosted projects.",
+                    tag: "Development"
+                },
+                {
+                    id: "ach-3",
+                    title: "Balancing HSC 2027 Science & Creator Workflows",
+                    detail: "Managing academic studies in Debidwar, Bangladesh alongside ongoing tech and media builds.",
+                    tag: "Milestone"
+                }
+            ],
+            projects: [
+                {
+                    id: "proj-1",
+                    category: "dev",
+                    badge: "MAIN PORTFOLIO",
+                    title: "Samiul Islam Jamil — Main Hub",
+                    subtitle: "samiulislamjamil-e4de.zai-ai.site",
+                    description: "Primary landing hub linked directly to this personal profile page.",
+                    link: "https://samiulislamjamil-e4de.zai-ai.site"
+                },
+                {
+                    id: "proj-2",
+                    category: "gaming",
+                    badge: "YOUTUBE CHANNEL",
+                    title: "@samiulislamjamil Gaming Channel",
+                    subtitle: "YouTube • CapCut & ElevenLabs Edits",
+                    description: "Gaming videos, shorts, and creator updates from Samiul Islam Jamil.",
+                    link: "https://youtube.com/@samiulislamjamil"
+                },
+                {
+                    id: "proj-3",
+                    category: "dev",
+                    badge: "WEB & APP STACK",
+                    title: "Next.js, Firebase & GitHub Builds",
+                    subtitle: "Full-Stack & Front-End Web Projects",
+                    description: "Modern responsive web apps and code repositories maintained on GitHub.",
+                    link: "https://github.com"
+                },
+                {
+                    id: "proj-4",
+                    category: "gaming",
+                    badge: "SOCIAL & COMMUNITY",
+                    title: "Instagram & Facebook Connect",
+                    subtitle: "@samiul_niloy07 • Samiul Islam Jamil",
+                    description: "Connect directly for creator collaborations, updates, and messages.",
+                    link: "https://instagram.com/samiul_niloy07"
+                }
+            ]
+        };
+
+        const STORAGE_KEY = "samiul_jamil_profile_state_v2";
+        let profileData = loadProfileData();
+        let isAdminUnlocked = false;
+        let currentProjectFilter = "all";
+
+        // Clean SVG avatar fallback (never breaks offline or across hosts)
+        function getDefaultAvatarSVG() {
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+                <defs>
+                    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#0F172A"/>
+                        <stop offset="50%" stop-color="#1E1B4B"/>
+                        <stop offset="100%" stop-color="#083344"/>
+                    </linearGradient>
+                    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#06B6D4"/>
+                        <stop offset="100%" stop-color="#A855F7"/>
+                    </linearGradient>
+                </defs>
+                <rect width="240" height="240" fill="url(#bg)"/>
+                <circle cx="120" cy="92" r="42" fill="url(#accent)" opacity="0.92"/>
+                <path d="M52 210 C52 162, 188 162, 188 210" fill="url(#accent)" opacity="0.85"/>
+                <text x="120" y="102" font-family="Inter, sans-serif" font-weight="800" font-size="28" fill="#07090E" text-anchor="middle">SJ</text>
+            </svg>`;
+            return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+        }
+
+        function loadProfileData() {
+            if (FORCE_READ_ONLY_PUBLIC) {
+                return JSON.parse(JSON.stringify(DEFAULT_PROFILE));
+            }
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    return { ...DEFAULT_PROFILE, ...JSON.parse(saved) };
+                }
+            } catch (e) {
+                console.error("Error loading profile data:", e);
+            }
+            return JSON.parse(JSON.stringify(DEFAULT_PROFILE));
+        }
+
+        function saveProfileData(showToastMsg = true) {
+            if (FORCE_READ_ONLY_PUBLIC) return;
+            try {
+                const now = new Date();
+                profileData.lastUpdated = now.toLocaleDateString([], { month: 'short', day: 'numeric' }) + " • " +
+                    now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(profileData));
+                document.getElementById("lastUpdatedTimestamp").textContent = profileData.lastUpdated;
+                if (showToastMsg) {
+                    showToast("Profile saved locally in browser");
+                }
+            } catch (e) {
+                showToast("Storage limit reached — try a smaller photo.");
+            }
+        }
+
+        function renderAll() {
+            // Avatar
+            const avatarImg = document.getElementById("profileAvatarImg");
+            avatarImg.src = profileData.avatarDataUrl || getDefaultAvatarSVG();
+
+            // Main portfolio back link
+            const portalBtn = document.getElementById("portalBackBtn");
+            portalBtn.href = profileData.portalUrl || "https://samiulislamjamil-e4de.zai-ai.site";
+
+            // Editable text fields
+            document.querySelectorAll("[data-editable]").forEach(el => {
+                const key = el.getAttribute("data-editable");
+                if (profileData[key] !== undefined) {
+                    el.textContent = profileData[key];
+                }
+            });
+
+            document.getElementById("lastUpdatedTimestamp").textContent = profileData.lastUpdated || "Public Release";
+
+            applyModeStateUI();
+            renderSocialLinks();
+            renderPhoneSection();
+            renderAchievements();
+            renderProjects();
+            lucide.createIcons();
+        }
+
+        function applyModeStateUI() {
+            const adminBtn = document.getElementById("adminToggleBtn");
+            const adminText = document.getElementById("adminToggleText");
+            const modeBadge = document.getElementById("modeIndicatorBadge");
+            const adminToolbar = document.getElementById("adminToolbar");
+            const avatarLabel = document.getElementById("avatarUploadLabel");
+            const avatarBadgeBtn = document.getElementById("avatarUploadBadgeBtn");
+            const adminOnlyBtns = document.querySelectorAll(".admin-only-btn");
+            const editables = document.querySelectorAll("[data-editable]");
+
+            if (FORCE_READ_ONLY_PUBLIC) {
+                adminBtn.classList.add("hidden");
+                adminToolbar.classList.add("hidden");
+                modeBadge.innerHTML = `<i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-400"></i><span>Verified Public Profile</span>`;
+                return;
+            }
+
+            if (isAdminUnlocked) {
+                adminToolbar.classList.remove("hidden");
+                adminText.textContent = "Lock Public View";
+                modeBadge.innerHTML = `<i data-lucide="unlock" class="w-3.5 h-3.5 text-emerald-400"></i><span class="text-emerald-300">Creator Mode (Unlocked)</span>`;
+
+                avatarLabel.classList.remove("hidden");
+                avatarLabel.classList.add("flex");
+                avatarBadgeBtn.classList.remove("hidden");
+                avatarBadgeBtn.classList.add("flex");
+
+                adminOnlyBtns.forEach(btn => {
+                    btn.classList.remove("hidden");
+                    btn.classList.add("inline-flex");
+                });
+
+                editables.forEach(el => {
+                    el.setAttribute("contenteditable", "true");
+                    el.classList.add("edit-highlight");
+                });
+            } else {
+                adminToolbar.classList.add("hidden");
+                adminText.textContent = "Creator Mode";
+                modeBadge.innerHTML = `<i data-lucide="eye" class="w-3.5 h-3.5 text-cyan-400"></i><span>Public View (Read-Only)</span>`;
+
+                avatarLabel.classList.add("hidden");
+                avatarLabel.classList.remove("flex");
+                avatarBadgeBtn.classList.add("hidden");
+                avatarBadgeBtn.classList.remove("flex");
+
+                adminOnlyBtns.forEach(btn => {
+                    btn.classList.add("hidden");
+                    btn.classList.remove("inline-flex");
+                });
+
+                editables.forEach(el => {
+                    el.removeAttribute("contenteditable");
+                    el.classList.remove("edit-highlight");
+                });
+            }
+        }
+
+        function renderSocialLinks() {
+            const container = document.getElementById("socialLinksContainer");
+            container.innerHTML = `
+                <a href="${escapeHtml(profileData.youtubeUrl || 'https://youtube.com/@samiulislamjamil')}" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-xs font-semibold transition">
+                    <i data-lucide="youtube" class="w-4 h-4"></i>
+                    <span>@samiulislamjamil</span>
+                </a>
+                <a href="${escapeHtml(profileData.instagramUrl || 'https://instagram.com/samiul_niloy07')}" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-pink-500/15 hover:bg-pink-500/25 border border-pink-500/30 text-pink-300 text-xs font-semibold transition">
+                    <i data-lucide="instagram" class="w-4 h-4"></i>
+                    <span>@samiul_niloy07</span>
+                </a>
+                <a href="${escapeHtml(profileData.facebookUrl || 'https://facebook.com')}" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-blue-500/15 hover:bg-blue-500/25 border border-blue-500/30 text-blue-300 text-xs font-semibold transition">
+                    <i data-lucide="facebook" class="w-4 h-4"></i>
+                    <span>Samiul Islam Jamil</span>
+                </a>
+            `;
+        }
+
+        function renderPhoneSection() {
+            const labelEl = document.getElementById("phoneDisplayLabel");
+            const btnsEl = document.getElementById("phoneActionButtons");
+            const cleanPhone = (profileData.phoneNumber || "").trim();
+
+            if (cleanPhone) {
+                labelEl.textContent = "Phone / Call: " + cleanPhone;
+                btnsEl.innerHTML = `
+                    <a href="tel:${escapeHtml(cleanPhone)}"
+                       class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-xs font-semibold transition">
+                        <i data-lucide="phone-call" class="w-3.5 h-3.5"></i>
+                        <span>Call Now</span>
+                    </a>
+                    <button onclick="copyPhoneNumber()"
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-slate-200 text-xs font-medium transition">
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                        <span>Copy Number</span>
+                    </button>
+                `;
+            } else {
+                labelEl.textContent = isAdminUnlocked
+                    ? "Phone not added yet — click 'Edit Links & Phone' to add your number."
+                    : "Direct phone contact ready to be configured by Samiul.";
+                btnsEl.innerHTML = "";
+            }
+        }
+
+        function renderAchievements() {
+            const list = document.getElementById("achievementsList");
+            list.innerHTML = "";
+
+            profileData.achievements.forEach((ach, idx) => {
+                const li = document.createElement("li");
+                li.className = "p-4 rounded-2xl bg-white/[0.03] hover:bg-white/[0.05] border border-white/10 flex items-start justify-between gap-3 transition";
+                li.innerHTML = `
+                    <div class="flex items-start gap-3">
+                        <span class="mt-0.5 w-6 h-6 rounded-lg bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 flex items-center justify-center text-xs font-bold shrink-0">
+                            ${idx + 1}
+                        </span>
+                        <div class="space-y-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h4 class="text-sm font-semibold text-white">${escapeHtml(ach.title)}</h4>
+                                <span class="text-[10px] font-mono px-2 py-0.5 rounded-md bg-purple-500/15 text-purple-300 border border-purple-500/25">
+                                    ${escapeHtml(ach.tag)}
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-400 leading-relaxed">${escapeHtml(ach.detail)}</p>
+                        </div>
+                    </div>
+                    ${isAdminUnlocked && !FORCE_READ_ONLY_PUBLIC ? `
+                        <button onclick="deleteAchievement('${ach.id}')" title="Delete Item"
+                                class="p-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-rose-400 shrink-0 transition">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    ` : ""}
+                `;
+                list.appendChild(li);
+            });
+        }
+
+        function renderProjects() {
+            const grid = document.getElementById("projectsGrid");
+            grid.innerHTML = "";
+
+            const filtered = profileData.projects.filter(p => {
+                if (currentProjectFilter === "all") return true;
+                return p.category === currentProjectFilter;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-8 text-xs text-slate-400">No items in this filter.</div>`;
+                return;
+            }
+
+            filtered.forEach(proj => {
+                const isDev = proj.category === "dev";
+                const badgeStyle = isDev
+                    ? "bg-cyan-500/15 text-cyan-300 border-cyan-500/30"
+                    : "bg-purple-500/15 text-purple-300 border-purple-500/30";
+
+                const card = document.createElement("div");
+                card.className = "p-5 rounded-2xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 hover:border-cyan-500/35 flex flex-col justify-between gap-4 transition group";
+                card.innerHTML = `
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[10px] font-mono font-semibold px-2.5 py-0.5 rounded-md border ${badgeStyle}">
+                                ${escapeHtml(proj.badge)}
+                            </span>
+                            <div class="flex items-center gap-1.5">
+                                ${isAdminUnlocked && !FORCE_READ_ONLY_PUBLIC ? `
+                                    <button onclick="deleteProject('${proj.id}')" title="Delete Card"
+                                            class="p-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-rose-400 transition">
+                                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                ` : ""}
+                                <a href="${escapeHtml(proj.link || '#')}" target="_blank" rel="noopener noreferrer"
+                                   class="p-1.5 rounded-lg bg-white/5 group-hover:bg-cyan-500/20 text-slate-400 group-hover:text-cyan-300 transition">
+                                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-bold text-white group-hover:text-cyan-300 transition">${escapeHtml(proj.title)}</h3>
+                            <p class="text-xs font-mono text-slate-400 mt-0.5">${escapeHtml(proj.subtitle)}</p>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(proj.description)}</p>
+                    </div>
+                    <div class="pt-2 border-t border-white/5">
+                        <a href="${escapeHtml(proj.link || '#')}" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-400 hover:text-cyan-300">
+                            <span>Open Link</span>
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // PIN-protected Creator Mode toggle
+        function handleAdminToggleClick() {
+            if (FORCE_READ_ONLY_PUBLIC) return;
+
+            if (isAdminUnlocked) {
+                // Save any active inline edits before locking back to Public View
+                document.querySelectorAll("[data-editable]").forEach(el => {
+                    const key = el.getAttribute("data-editable");
+                    profileData[key] = el.textContent.trim();
+                });
+                saveProfileData(true);
+                isAdminUnlocked = false;
+                renderAll();
+                showToast("Switched to Public View (Read-Only)");
+                return;
+            }
+
+            openModal(
+                "Unlock Creator / Admin Mode",
+                `
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    Enter your creator PIN to upload your profile photo, edit details, manage links, or export a locked Public HTML file. (Default PIN: <span class="font-mono text-cyan-300">0404</span>)
+                </p>
+                <div>
+                    <label class="block text-xs text-slate-300 mb-1">Creator PIN</label>
+                    <input id="pinEntryInput" type="password" inputmode="numeric" maxlength="12" placeholder="Enter PIN (default 0404)"
+                           onkeydown="if(event.key==='Enter') verifyAdminPin()"
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-white font-mono text-sm tracking-widest focus:outline-none focus:border-cyan-400">
+                    <p id="pinErrorMsg" class="text-xs text-rose-400 mt-1.5 hidden">Incorrect PIN. Please try again.</p>
+                </div>
+                `,
+                `
+                <button onclick="closeModal()" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-semibold text-slate-300">Cancel</button>
+                <button onclick="verifyAdminPin()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 text-xs font-bold text-white">Unlock</button>
+                `
+            );
+            setTimeout(() => document.getElementById("pinEntryInput")?.focus(), 50);
+        }
+
+        function verifyAdminPin() {
+            const entered = (document.getElementById("pinEntryInput")?.value || "").trim();
+            const expected = (profileData.adminPin || "0404").trim();
+            if (entered === expected) {
+                isAdminUnlocked = true;
+                closeModal();
+                renderAll();
+                showToast("Creator Mode unlocked!");
+            } else {
+                const err = document.getElementById("pinErrorMsg");
+                if (err) err.classList.remove("hidden");
+            }
+        }
+
+        function openChangePinModal() {
+            if (!isAdminUnlocked) return;
+            openModal(
+                "Change Creator PIN",
+                `
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">New Creator PIN (4+ digits recommended)</label>
+                    <input id="newPinInput" type="password" inputmode="numeric" maxlength="12" placeholder="Enter new PIN"
+                           class="w-full px-3.5 py-2 rounded-xl bg-white/5 border border-white/15 text-white font-mono text-sm focus:outline-none focus:border-cyan-400">
+                </div>
+                `,
+                `
+                <button onclick="closeModal()" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-semibold text-slate-300">Cancel</button>
+                <button onclick="saveNewPin()" class="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-xs font-bold text-slate-950">Update PIN</button>
+                `
+            );
+        }
+
+        function saveNewPin() {
+            const pinVal = (document.getElementById("newPinInput")?.value || "").trim();
+            if (pinVal.length < 2) {
+                showToast("Please enter a valid PIN.");
+                return;
+            }
+            profileData.adminPin = pinVal;
+            saveProfileData(true);
+            closeModal();
+        }
+
+        // Auto-save inline text edits on blur when unlocked
+        document.addEventListener("blur", function (e) {
+            if (isAdminUnlocked && !FORCE_READ_ONLY_PUBLIC && e.target && e.target.hasAttribute("data-editable")) {
+                const key = e.target.getAttribute("data-editable");
+                profileData[key] = e.target.textContent.trim();
+                saveProfileData(false);
+            }
+        }, true);
+
+        // Photo Upload (Strictly guarded by isAdminUnlocked)
+        function triggerAvatarUpload() {
+            if (!isAdminUnlocked || FORCE_READ_ONLY_PUBLIC) {
+                showToast("Unlock Creator Mode first to upload a photo.");
+                return;
+            }
+            document.getElementById("avatarUploadInput").click();
+        }
+
+        function handleAvatarUpload(event) {
+            if (!isAdminUnlocked || FORCE_READ_ONLY_PUBLIC) {
+                event.target.value = "";
+                showToast("Photo upload is restricted to Creator Mode.");
+                return;
+            }
+
+            const file = event.target.files[0];
+            if (!file) return;
+
+            if (!file.type.startsWith("image/")) {
+                showToast("Please choose a valid image file.");
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const img = new Image();
+                img.onload = function () {
+                    const canvas = document.createElement("canvas");
+                    const maxSize = 420;
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > height) {
+                        if (width > maxSize) {
+                            height *= maxSize / width;
+                            width = maxSize;
+                        }
+                    } else {
+                        if (height > maxSize) {
+                            width *= maxSize / height;
+                            height = maxSize;
+                        }
+                    }
+
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext("2d");
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    const base64Url = canvas.toDataURL("image/jpeg", 0.85);
+                    profileData.avatarDataUrl = base64Url;
+                    document.getElementById("profileAvatarImg").src = base64Url;
+                    saveProfileData(true);
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Edit Links & Phone Modal
+        function openLinksEditorModal() {
+            if (!isAdminUnlocked) return;
+            openModal(
+                "Edit Social Links, Main Site & Phone",
+                `
+                <div class="space-y-3">
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">Phone / Contact Number (Publicly visible when set)</label>
+                        <input id="editPhoneInput" type="tel" value="${escapeHtml(profileData.phoneNumber || '')}" placeholder="+880 1XXX-XXXXXX"
+                               class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-white text-xs focus:outline-none focus:border-cyan-400">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">Main Portfolio URL (Back Button)</label>
+                        <input id="editPortalInput" type="url" value="${escapeHtml(profileData.portalUrl)}"
+                               class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-white text-xs focus:outline-none focus:border-cyan-400">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">YouTube URL</label>
+                        <input id="editYtInput" type="url" value="${escapeHtml(profileData.youtubeUrl)}"
+                               class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-white text-xs focus:outline-none focus:border-cyan-400">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">Instagram URL</label>
+                        <input id="editIgInput" type="url" value="${escapeHtml(profileData.instagramUrl)}"
+                               class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-white text-xs focus:outline-none focus:border-cyan-400">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">Facebook Profile URL</label>
+                        <input id="editFbInput" type="url" value="${escapeHtml(profileData.facebookUrl)}"
+                               class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-white text-xs focus:outline-none focus:border-cyan-400">
+                    </div>
+                </div>
+                `,
+                `
+                <button onclick="closeModal()" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-semibold text-slate-300">Cancel</button>
+                <button onclick="saveLinksAndPhone()" class="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-xs font-bold text-slate-950">Save Links</button>
+                `
+            );
+        }
+
+        function saveLinksAndPhone() {
+            profileData.phoneNumber = (document.getElementById("editPhoneInput")?.value || "").trim();
+            profileData.portalUrl = (document.getElementById("editPortalInput")?.value || "").trim() || DEFAULT_PROFILE.portalUrl;
+            profileData.youtubeUrl = (document.getElementById("editYtInput")?.value || "").trim() || DEFAULT_PROFILE.youtubeUrl;
+            profileData.instagramUrl = (document.getElementById("editIgInput")?.value || "").trim() || DEFAULT_PROFILE.instagramUrl;
+            profileData.facebookUrl = (document.getElementById("editFbInput")?.value || "").trim() || DEFAULT_PROFILE.facebookUrl;
+            saveProfileData(true);
+            renderAll();
+            closeModal();
+        }
+
+        // Achievements & Projects CRUD
+        function openAddAchievementModal() {
+            if (!isAdminUnlocked) return;
+            openModal(
+                "Add Achievement / Milestone",
+                `
+                <div class="space-y-3">
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">Title</label>
+                        <input id="newAchTitle" type="text" placeholder="e.g., Launched New Next.js Web App"
+                               class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-white text-xs focus:outline-none focus:border-cyan-400">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">Tag</label>
+                        <input id="newAchTag" type="text" placeholder="e.g., YouTube / Dev / HSC 2027"
+                               class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-white text-xs focus:outline-none focus:border-cyan-400">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">Description</label>
+                        <textarea id="newAchDetail" rows="2" placeholder="Short summary..."
+                                  class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-white text-xs focus:outline-none focus:border-cyan-400"></textarea>
+                    </div>
+                </div>
+                `,
+                `
+                <button onclick="closeModal()" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-semibold text-slate-300">Cancel</button>
+                <button onclick="confirmAddAchievement()" class="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-xs font-bold text-slate-950">Add</button>
+                `
+            );
+        }
+
+        function confirmAddAchievement() {
+            const title = (document.getElementById("newAchTitle")?.value || "").trim();
+            const tag = (document.getElementById("newAchTag")?.value || "").trim() || "Milestone";
+            const detail = (document.getElementById("newAchDetail")?.value || "").trim();
+            if (!title) {
+                showToast("Please enter a title.");
+                return;
+            }
+            profileData.achievements.unshift({
+                id: "ach-" + Date.now(),
+                title,
+                tag,
+                detail: detail || "Added by Samiul Islam Jamil."
+            });
+            saveProfileData(true);
+            renderAchievements();
+            lucide.createIcons();
+            closeModal();
+        }
+
+        function deleteAchievement(id) {
+            if (!isAdminUnlocked) return;
+            profileData.achievements = profileData.achievements.filter(a => a.id !== id);
+            saveProfileData(true);
+            renderAchievements();
+            lucide.createIcons();
+        }
+
+        function openAddProjectModal() {
+            if (!isAdminUnlocked) return;
+            openModal(
+                "Add Project or Channel Card",
+                `
+                <div class="space-y-3">
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">Category</label>
+                        <select id="newProjCat" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/15 text-white text-xs focus:outline-none focus:border-cyan-400">
+                            <option value="dev">Dev</option>
+                            <option value="gaming">YouTube & Content</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">Title</label>
+                        <input id="newProjTitle" type="text" placeholder="Project or video series title"
+                               class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-white text-xs focus:outline-none focus:border-cyan-400">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">Subtitle</label>
+                        <input id="newProjSub" type="text" placeholder="Next.js • Firebase or @samiulislamjamil"
+                               class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-white text-xs focus:outline-none focus:border-cyan-400">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">Description</label>
+                        <textarea id="newProjDesc" rows="2" placeholder="Brief summary..."
+                                  class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-white text-xs focus:outline-none focus:border-cyan-400"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">Link URL</label>
+                        <input id="newProjLink" type="url" placeholder="https://..."
+                               class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-white text-xs focus:outline-none focus:border-cyan-400">
+                    </div>
+                </div>
+                `,
+                `
+                <button onclick="closeModal()" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-semibold text-slate-300">Cancel</button>
+                <button onclick="confirmAddProject()" class="px-4 py-2 rounded-xl bg-purple-500 hover:bg-purple-400 text-xs font-bold text-white">Add Card</button>
+                `
+            );
+        }
+
+        function confirmAddProject() {
+            const category = document.getElementById("newProjCat")?.value || "dev";
+            const title = (document.getElementById("newProjTitle")?.value || "").trim();
+            const subtitle = (document.getElementById("newProjSub")?.value || "").trim() || "Featured";
+            const description = (document.getElementById("newProjDesc")?.value || "").trim();
+            const link = (document.getElementById("newProjLink")?.value || "").trim() || profileData.portalUrl;
+
+            if (!title) {
+                showToast("Please enter a card title.");
+                return;
+            }
+            profileData.projects.unshift({
+                id: "proj-" + Date.now(),
+                category,
+                badge: category === "dev" ? "DEV BUILD" : "CREATOR CONTENT",
+                title,
+                subtitle,
+                description: description || "Showcase item by Samiul Islam Jamil.",
+                link
+            });
+            saveProfileData(true);
+            renderProjects();
+            lucide.createIcons();
+            closeModal();
+        }
+
+        function deleteProject(id) {
+            if (!isAdminUnlocked) return;
+            profileData.projects = profileData.projects.filter(p => p.id !== id);
+            saveProfileData(true);
+            renderProjects();
+            lucide.createIcons();
+        }
+
+        function filterProjects(category) {
+            currentProjectFilter = category;
+            document.querySelectorAll(".tab-btn").forEach(btn => {
+                if (btn.getAttribute("data-tab") === category) {
+                    btn.className = "tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500 text-slate-950 transition";
+                } else {
+                    btn.className = "tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition";
+                }
+            });
+            renderProjects();
+            lucide.createIcons();
+        }
+
+        // Export Read-Only Public HTML with embedded photo & details baked into DEFAULT_PROFILE
+        function exportReadOnlyPublicHTML() {
+            if (!isAdminUnlocked) return;
+
+            // Sync latest inline DOM text first
+            document.querySelectorAll("[data-editable]").forEach(el => {
+                const key = el.getAttribute("data-editable");
+                profileData[key] = el.textContent.trim();
+            });
+
+            // Clone profileData without exposing adminPin in public read-only file
+            const publicSnapshot = JSON.parse(JSON.stringify(profileData));
+            publicSnapshot.adminPin = "";
+
+            let fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+            // Remove edit-highlight classes from exported snapshot
+            fullHtml = fullHtml.replace(/edit-highlight/g, "");
+            // Set FORCE_READ_ONLY_PUBLIC = true and bake DEFAULT_PROFILE with current values
+            fullHtml = fullHtml.replace(
+                "const FORCE_READ_ONLY_PUBLIC = false;",
+                "const FORCE_READ_ONLY_PUBLIC = true;"
+            );
+            fullHtml = fullHtml.replace(
+                /const DEFAULT_PROFILE = \{[\s\S]*?\n        \};/,
+                "const DEFAULT_PROFILE = " + JSON.stringify(publicSnapshot, null, 8) + ";"
+            );
+
+            const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "index.html";
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+
+            showToast("Exported locked Read-Only Public index.html!");
+        }
+
+        // Save & Copy Config JSON
+        function exportConfigJSON() {
+            if (!isAdminUnlocked) return;
+            document.querySelectorAll("[data-editable]").forEach(el => {
+                const key = el.getAttribute("data-editable");
+                profileData[key] = el.textContent.trim();
+            });
+            saveProfileData(false);
+
+            const safeConfig = JSON.parse(JSON.stringify(profileData));
+            safeConfig.adminPin = "(hidden)";
+            const jsonText = JSON.stringify(safeConfig, null, 2);
+
+            const tempArea = document.createElement("textarea");
+            tempArea.value = jsonText;
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            try {
+                document.execCommand("copy");
+                showToast("Saved & copied profile JSON config!");
+            } catch (e) {
+                showToast("Saved profile config!");
+            }
+            document.body.removeChild(tempArea);
+        }
+
+        function openResetModal() {
+            if (!isAdminUnlocked) return;
+            openModal(
+                "Reset Profile Data?",
+                `<p class="text-xs text-slate-300 leading-relaxed">This clears locally saved photo and edits, restoring the initial defaults.</p>`,
+                `
+                <button onclick="closeModal()" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-semibold text-slate-300">Cancel</button>
+                <button onclick="confirmReset()" class="px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-400 text-xs font-bold text-white">Reset</button>
+                `
+            );
+        }
+
+        function confirmReset() {
+            localStorage.removeItem(STORAGE_KEY);
+            profileData = JSON.parse(JSON.stringify(DEFAULT_PROFILE));
+            renderAll();
+            closeModal();
+            showToast("Profile reset to default");
+        }
+
+        function copyProfileLink() {
+            const tempInput = document.createElement("input");
+            tempInput.value = window.location.href;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand("copy");
+                showToast("Profile link copied!");
+            } catch (e) {
+                showToast("Ready to share!");
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function copyPhoneNumber() {
+            if (!profileData.phoneNumber) return;
+            const tempInput = document.createElement("input");
+            tempInput.value = profileData.phoneNumber;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand("copy");
+                showToast("Phone number copied!");
+            } catch (e) {
+                showToast("Phone number ready!");
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function openModal(title, bodyHtml, footerHtml) {
+            document.getElementById("modalTitle").textContent = title;
+            document.getElementById("modalBody").innerHTML = bodyHtml;
+            document.getElementById("modalFooter").innerHTML = footerHtml;
+            document.getElementById("customModalBackdrop").classList.remove("hidden");
+            lucide.createIcons();
+        }
+
+        function closeModal() {
+            document.getElementById("customModalBackdrop").classList.add("hidden");
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById("toastNotification");
+            document.getElementById("toastMessage").textContent = msg;
+            toast.classList.remove("translate-y-20", "opacity-0");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add("translate-y-20", "opacity-0");
+            }, 2800);
+        }
+
+        function escapeHtml(str) {
+            if (!str) return "";
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            document.getElementById("currentYear").textContent = new Date().getFullYear();
+            renderAll();
+        });
+    </script>
+</body>
+</html>
